@@ -5,7 +5,7 @@ _vendor=sangfor
 _debname="cn.com.${_vendor}.${pkgname%-bin}"
 pkgver=2.5.16.41
 _electronversion=9
-pkgrel=4
+pkgrel=5
 pkgdesc="Sangfor ssl sdp client."
 arch=('x86_64')
 url="https://www.sangfor.com/"
@@ -128,6 +128,10 @@ package() {
 		d /usr/share/${_vendor}/.${_pkgname}/var/run/plugin-daemon 0777 root root -
 		d /usr/share/${_vendor}/.${_pkgname}/var/run/plugins/${_pkgname}Core 0777 root root -
 		d /usr/share/${_vendor}/.${_pkgname}/var/run/plugins/${_pkgname}Tunnel 0777 root root -
+	EOF
+	install -Dm644 /dev/null "${pkgdir}/usr/share/${_vendor}/.${_pkgname}/var/conf/noProxy"
+	install -Dm644 /dev/stdin "${pkgdir}/usr/share/${_vendor}/.${_pkgname}/var/conf/localConfig.json" <<-EOF
+		{"lang":"zh-CN"}
 	EOF
 	install -Dm644 /dev/stdin "${pkgdir}/usr/lib/systemd/system/${_pkgname}Daemon.service.d/10-arch.conf" <<-'EOF'
 		[Service]
